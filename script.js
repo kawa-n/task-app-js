@@ -52,6 +52,7 @@ function renderTodos() {
     const title = document.createElement('h2');
     title.classList.add('task-card__title');
     title.textContent = todo.title;
+    
 
     // 編集ボタン
     const editButton = document.createElement('button');
@@ -99,7 +100,8 @@ function renderTodos() {
     list.appendChild(card);
   });
 
-  document.querySelector('.header__count').textContent = `全${todos.length}件`;
+  const remaining = todos.filter(todo => !todo.completed).length;
+  document.querySelector('.header__count').textContent = `全${todos.length}件（未完了${remaining}件）`;
 }
 
 // 「追加」ボタン
